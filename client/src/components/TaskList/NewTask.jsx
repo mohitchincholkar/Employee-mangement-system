@@ -1,4 +1,7 @@
+
 import React, { useState } from 'react'
+
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
 
 const NewTask = ({ data, token, onTaskAccepted }) => {
   const [loading, setLoading] = useState(false)
@@ -8,7 +11,7 @@ const NewTask = ({ data, token, onTaskAccepted }) => {
       setLoading(true)
 
       const response = await fetch(
-        `http://localhost:5000/api/tasks/${data._id}/accept`,
+        `${API_URL}/api/tasks/${data._id}/accept`,
         {
           method: 'PATCH',
           headers: {

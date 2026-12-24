@@ -4,6 +4,9 @@ import Login from './components/Auth/Login'
 import EmployeeDashboard from './components/Dashboard/EmployeeDashboard'
 import AdminDashboard from './components/Dashboard/AdminDashboard'
 
+// Backend API URL
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
 const App = () => {
   const [user, setUser] = useState(null)
   const [loggedInUserData, setLoggedInUserData] = useState(null)
@@ -38,7 +41,7 @@ const App = () => {
   const handleLogin = async (email, password) => {
     try {
       let response = await fetch(
-        'http://localhost:5000/api/admin/login',
+        `${API_URL}/api/admin/login`,
         {
           method: 'POST',
           headers: {
@@ -68,7 +71,7 @@ const App = () => {
       }
 
       response = await fetch(
-        'http://localhost:5000/api/employee/login',
+        `${API_URL}/api/employee/login`,
         {
           method: 'POST',
           headers: {

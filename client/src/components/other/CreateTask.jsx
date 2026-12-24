@@ -1,8 +1,9 @@
 
 import React, { useEffect, useState } from 'react'
 
-const CreateTask = ({ token }) => {
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
 
+const CreateTask = ({ token }) => {
   const [employees, setEmployees] = useState([])
 
   const [taskTitle, setTaskTitle] = useState('')
@@ -16,13 +17,12 @@ const CreateTask = ({ token }) => {
 
   // Fetch Employees
   useEffect(() => {
-
     const fetchEmployees = async () => {
       try {
         setFetchingEmployees(true)
 
         const response = await fetch(
-          'http://localhost:5000/api/admin/employees',
+          `${API_URL}/api/admin/employees`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -49,9 +49,7 @@ const CreateTask = ({ token }) => {
     if (token) {
       fetchEmployees()
     }
-
   }, [token])
-
 
   // Create Task
   const submitHandler = async (e) => {
@@ -66,7 +64,7 @@ const CreateTask = ({ token }) => {
       setLoading(true)
 
       const response = await fetch(
-        'http://localhost:5000/api/tasks/create',
+        `${API_URL}/api/tasks/create`,
         {
           method: 'POST',
           headers: {
@@ -106,17 +104,13 @@ const CreateTask = ({ token }) => {
     }
   }
 
-
   return (
     <div className="p-5 bg-[#1c1c1c] mt-5 rounded">
-
       <form
         onSubmit={submitHandler}
         className="flex flex-wrap w-full items-start justify-between"
       >
-
         <div className="w-full md:w-1/2">
-
           <div>
             <h3 className="text-sm text-gray-300 mb-1">
               Task Title
@@ -132,7 +126,6 @@ const CreateTask = ({ token }) => {
             />
           </div>
 
-
           <div>
             <h3 className="text-sm text-gray-300 mb-1">
               Date
@@ -147,7 +140,6 @@ const CreateTask = ({ token }) => {
             />
           </div>
 
-
           <div>
             <h3 className="text-sm text-gray-300 mb-1">
               Assign To
@@ -160,7 +152,6 @@ const CreateTask = ({ token }) => {
               disabled={fetchingEmployees}
               className="text-sm py-2 px-3 w-4/5 rounded outline-none bg-[#1c1c1c] border border-gray-400 mb-4 text-white"
             >
-
               <option value="">
                 {fetchingEmployees
                   ? 'Loading Employees...'
@@ -175,10 +166,8 @@ const CreateTask = ({ token }) => {
                   {employee.name} ({employee.email})
                 </option>
               ))}
-
             </select>
           </div>
-
 
           <div>
             <h3 className="text-sm text-gray-300 mb-1">
@@ -194,12 +183,9 @@ const CreateTask = ({ token }) => {
               placeholder="Design, Development, etc."
             />
           </div>
-
         </div>
 
-
         <div className="w-full md:w-2/5 flex flex-col items-start">
-
           <h3 className="text-sm text-gray-300 mb-1">
             Description
           </h3>
@@ -218,11 +204,8 @@ const CreateTask = ({ token }) => {
           >
             {loading ? 'Creating Task...' : 'Create Task'}
           </button>
-
         </div>
-
       </form>
-
     </div>
   )
 }

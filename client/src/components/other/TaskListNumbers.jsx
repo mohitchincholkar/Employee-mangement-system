@@ -1,6 +1,8 @@
 
 import React, { useEffect, useState } from 'react'
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
 const TaskListNumbers = ({ token }) => {
   const [counts, setCounts] = useState({
     newTask: 0,
@@ -13,7 +15,7 @@ const TaskListNumbers = ({ token }) => {
     const fetchTaskCounts = async () => {
       try {
         const response = await fetch(
-          'http://localhost:5000/api/tasks/my-tasks',
+          `${API_URL}/api/tasks/my-tasks`,
           {
             headers: {
               Authorization: `Bearer ${token}`

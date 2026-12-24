@@ -6,8 +6,9 @@ import NewTask from './NewTask'
 import CompleteTask from './CompleteTask'
 import FailedTask from './FailedTask'
 
-const TaskList = ({ data, token }) => {
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
 
+const TaskList = ({ data, token }) => {
   const [tasks, setTasks] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -19,7 +20,7 @@ const TaskList = ({ data, token }) => {
       setError('')
 
       const response = await fetch(
-        'http://localhost:5000/api/tasks/my-tasks',
+        `${API_URL}/api/tasks/my-tasks`,
         {
           method: 'GET',
           headers: {
@@ -55,7 +56,6 @@ const TaskList = ({ data, token }) => {
     }
   }, [token, fetchMyTasks])
 
-
   // Loading
   if (loading) {
     return (
@@ -74,15 +74,12 @@ const TaskList = ({ data, token }) => {
     )
   }
 
-
   return (
     <div
       id="tasklist"
       className="h-[50%] overflow-x-auto flex items-center justify-start gap-5 flex-nowrap w-full py-1 mt-16"
     >
-
       {tasks.length > 0 ? (
-
         tasks.map((task) => {
 
           // New Task
@@ -131,15 +128,11 @@ const TaskList = ({ data, token }) => {
 
           return null
         })
-
       ) : (
-
         <p className="text-gray-400">
           No tasks assigned yet.
         </p>
-
       )}
-
     </div>
   )
 }
